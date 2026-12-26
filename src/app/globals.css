@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #101010;
+  --color-char: #1c1c1c;
+  --color-edge: #2c2a27;
+  --color-gold: #c9a45c;
+  --color-gold-light: #e2c68f;
+  --color-fog: #bdb9b2;
+  --color-ash: #8f8b84;
+  --color-alert: #f0a08c;
+
+  --font-display: "Marcellus", "Noto Serif KR Variable", "Apple SD Gothic Neo", serif;
+  --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+
+  --ease-calm: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: #fff;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-weight: 300;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 3px;
+  }
+  button, [type="submit"], summary, label:has([type="checkbox"]), select {
+    cursor: pointer;
+  }
+  dialog {
+    color: inherit;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section {
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+@utility display-1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.4vw, 6rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+
+@utility display-2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 1.12;
+}
+
+@utility display-3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.4;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  &:hover {
+    background: var(--color-gold-light);
+  }
+}
+
+@utility btn-line {
+  border: 1px solid rgb(255 255 255 / 0.35);
+  color: #fff;
+  &:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold-light);
+  }
+}
+
+@utility link-line {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+  transition: color 0.3s;
+  &:hover {
+    color: var(--color-gold-light);
+  }
+}
+
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  border: 1px solid #55514a;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+  &:is(select) {
+    appearance: none;
+    padding-right: 2.75rem;
+    background: var(--color-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c9a45c' stroke-width='1.500'%3E%3Cpath d='m3.500 6 4.500 4.500L12.500 6'/%3E%3C/svg%3E") right 1rem center / 1rem no-repeat;
+  }
+  &::placeholder {
+    color: var(--color-ash);
+  }
+  &:hover {
+    border-color: var(--color-ash);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 1px var(--color-gold);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-alert);
+  }
+}
+
+@utility check {
+  appearance: none;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1px solid var(--color-ash);
+  background: var(--color-ink) center / 0.9rem no-repeat;
+  &:checked {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23101010' stroke-width='2.2'%3E%3Cpath d='m3 8.5 3.2 3.2L13 5'/%3E%3C/svg%3E");
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-alert);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The doorway from the hero image, reused wherever a picture stands alone. */
+@utility arch {
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes hero-drift {
+  from {
+    transform: scale(1.08);
+  }
+}
+.hero-in {
+  animation: hero-in 1.1s var(--ease-calm) backwards;
+}
+.hero-drift {
+  animation: hero-drift 7s var(--ease-calm) backwards;
+}
