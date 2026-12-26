@@ -10,7 +10,7 @@
   --color-ash: #8f8b84;
   --color-alert: #f0a08c;
 
-  --font-display: "Marcellus", "Noto Serif KR Variable", "Apple SD Gothic Neo", serif;
+  --font-display: var(--font-marcellus), "Noto Serif KR Variable", "Apple SD Gothic Neo", serif;
   --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 
   --ease-calm: cubic-bezier(0.22, 0.7, 0.2, 1);

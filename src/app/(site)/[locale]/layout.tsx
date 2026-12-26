@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "../../fonts.css";
 import "../../globals.css";
+import { marcellus } from "@/lib/fonts";
 import { Header } from "@/components/site/header";
 import { MotionProvider } from "@/components/site/motion";
 import { Footer, MobileBar } from "@/components/site/sections";
@@ -32,7 +33,7 @@ export default async function SiteLayout({ children, params }: Props) {
   const t = getDictionary(locale);
   const channels = getChannels(settings, locale, t);
   return (
-    <html lang={locale} data-scroll-behavior="smooth">
+    <html lang={locale} className={marcellus.variable} data-scroll-behavior="smooth">
       <body>
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
