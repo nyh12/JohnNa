@@ -144,7 +144,12 @@ export const settingsGroups: Group[] = [
   { title: "검색 노출과 공유", fields: [...both("seo.title", "검색 제목", "text", true), ...both("seo.description", "검색 설명", "area", true), { path: "seo.image", label: "공유 이미지", type: "image", required: true, hint: "1200 × 630px" }, { path: "conceptImages", label: "갤러리에 ‘콘셉트 이미지’ 안내 표시 (실제 사진으로 모두 바꾼 뒤 끄세요)", type: "bool" }] },
 ];
 
-const IMAGE = /^(\/(images|media)\/[\w./-]+|https:\/\/[^\s]+)$/;
+/** Only this site's files and the connected storage: next/image refuses to render any other host. */
+const isImage = (v: string) => {
+  const storage = process.env.SUPABASE_URL && new URL("/storage/v1/object/public/media/", process.env.SUPABASE_URL).href;
+  const path = storage && v.startsWith(storage) ? v.slice(storage.length) : /^\/(images|media)\/(.+)$/.exec(v)?.[2];
+  return Boolean(path && /^[\w.-]+(\/[\w.-]+)*$/.test(path) && !path.includes(".."));
+};
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function schemaFor(f: Field): z.ZodType<unknown> {
@@ -167,7 +172,7 @@ function schemaFor(f: Field): z.ZodType<unknown> {
     case "slug":
       return format((v) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v) && v.length <= 60 && v !== "new", "영문 소문자, 숫자, 하이픈만 쓸 수 있습니다.");
     case "image":
-      return format((v) => IMAGE.test(v) && !v.includes(".."), "이미지를 다시 올려 주세요.");
+      return format(isImage, "이미지를 다시 올려 주세요.");
     case "lines":
       return req.transform((v) => v.split("\n").map((l) => l.trim()).filter(Boolean));
     default:

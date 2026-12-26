@@ -1009,5 +1009,5 @@ if __name__ == "__main__":
         fn, w, h = SCENES[nm]
         opts = fn() or {}
         k = 3.2 if draft else 1
-        render(os.path.join(out, nm + ".png"), int(w / k), int(h / k), 32 if draft else 96, **opts)
+        render(os.path.join(out, nm + ".png"), int(w / k), int(h / k), 32 if draft else 64, **opts)
         print("DONE", nm, flush=True)

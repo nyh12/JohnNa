@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, startTransition, useActionState, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Dictionary } from "@/content/dictionary";
 import type { ChannelKey } from "@/lib/channels";
-import { INQUIRY_EVENT, type InquiryPrefill } from "./contact-link";
+import { INQUIRY_EVENT, type InquiryPrefill } from "./section-link";
 import type { InquiryField, InquiryState } from "@/lib/inquiry";
 
 type Props = {

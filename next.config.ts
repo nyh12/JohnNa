@@ -23,7 +23,11 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: supabase ? [new URL("/storage/v1/object/public/media/**", supabase)] : [],
   },
-  experimental: { serverActions: { bodySizeLimit: "9mb" } },
+  experimental: {
+    serverActions: { bodySizeLimit: "9mb" },
+    // Korean pages have no /ko prefix, so guessing routes from the address prefetches pages that do not exist.
+    optimisticRouting: false,
+  },
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },

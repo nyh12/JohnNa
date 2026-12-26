@@ -5,9 +5,9 @@ import type { Dictionary } from "@/content/dictionary";
 import type { Channel } from "@/lib/channels";
 import { href, tr } from "@/lib/i18n";
 import type { Locale, Notice, Review, Service, SiteSettings } from "@/lib/types";
-import { ContactLink } from "./contact-link";
 import { ChannelIcon, NextIcon, StarIcon, benefitIcons } from "./icons";
 import { Reveal } from "./motion";
+import { SectionLink } from "./section-link";
 
 type Base = { locale: Locale; t: Dictionary };
 
@@ -41,12 +41,12 @@ export function Hero({ locale, t, settings }: Base & { settings: SiteSettings })
         <p className="hero-in mt-6 font-display text-xl text-gold-light sm:text-2xl [animation-delay:150ms]">{hero.line}</p>
         <p className="hero-in mt-4 max-w-lg text-pretty text-white/85 sm:whitespace-pre-line sm:text-lg [animation-delay:250ms]">{tr(hero.body, locale)}</p>
         <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row [animation-delay:350ms]">
-          <Link href={href(locale, "/#contact")} className="btn btn-gold">
+          <SectionLink href={href(locale, "/#contact")} className="btn btn-gold">
             {t.consult}
-          </Link>
-          <Link href={href(locale, "/#services")} className="btn btn-line">
+          </SectionLink>
+          <SectionLink href={href(locale, "/#services")} className="btn btn-line">
             {t.explore}
-          </Link>
+          </SectionLink>
         </div>
       </div>
     </section>
@@ -150,9 +150,9 @@ export function ServiceCard({ service: s, locale, t, wide = false }: Base & { se
       {locale === "ko" && <p className="mt-1.5 font-semibold text-gold-light">{s.title.ko}</p>}
       <p className="mt-2.5 max-w-md text-white/85">{tr(s.summary, locale)}</p>
       <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
-        <ContactLink href={href(locale, `/?service=${s.id}#contact`)} aria-label={`${s.name} ${t.services.inquire}`} className="btn btn-line min-h-11 px-6 text-sm hover:bg-gold hover:text-ink">
+        <SectionLink href={href(locale, `/?service=${s.id}#contact`)} aria-label={`${s.name} ${t.services.inquire}`} className="btn btn-line min-h-11 px-6 text-sm hover:bg-gold hover:text-ink">
           {t.services.inquire}
-        </ContactLink>
+        </SectionLink>
         <Link href={href(locale, `/services/${s.id}`)} aria-label={`${s.name} ${t.services.details}`} className="link-line flex min-h-11 items-center text-sm font-semibold">
           {t.services.details}
         </Link>
@@ -293,7 +293,7 @@ export function Reviews({ t, reviews }: { t: Dictionary; reviews: Review[] }) {
 
 /** Opens the channel itself, or the inquiry form while the channel is not set up. */
 function ChannelLink({ channel: c, ...props }: { channel: Channel; className: string; children: ReactNode; "aria-label"?: string }) {
-  if (!c.ready) return <ContactLink href={c.href} {...props} />;
+  if (!c.ready) return <SectionLink href={c.href} {...props} />;
   return <a href={c.href} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...props} />;
 }
 

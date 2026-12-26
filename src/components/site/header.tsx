@@ -7,6 +7,7 @@ import type { Dictionary } from "@/content/dictionary";
 import { href } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 import { CloseIcon, Mark, MenuIcon } from "./icons";
+import { SectionLink } from "./section-link";
 
 const SECTIONS = ["about", "services", "benefits", "gallery", "contact"] as const;
 
@@ -40,7 +41,7 @@ export function Header({ locale, wordmark, t }: { locale: Locale; wordmark: stri
   }, [path]);
 
   const items = [
-    { id: "home", label: t.nav.home, to: href(locale, "/") },
+    { id: "home", label: t.nav.home, to: href(locale, "/#home") },
     ...SECTIONS.map((id) => ({ id, label: t.nav[id], to: href(locale, `/#${id}`) })),
   ];
   const current = path === "/" ? active : "";
@@ -59,22 +60,22 @@ export function Header({ locale, wordmark, t }: { locale: Locale; wordmark: stri
         {t.skip}
       </a>
       <div className="wrap flex h-18 items-center justify-between gap-6 lg:h-20">
-        <Link href={href(locale, "/")} className="flex min-h-11 items-center gap-3 font-display text-[1.05rem] tracking-[0.14em] sm:text-xl">
+        <SectionLink href={href(locale, "/#home")} className="flex min-h-11 items-center gap-3 font-display text-[1.05rem] tracking-[0.14em] sm:text-xl">
           <Mark className="w-7 text-gold sm:w-8" />
           {wordmark}
-        </Link>
+        </SectionLink>
 
         <nav aria-label={t.menu} className="hidden xl:block">
           <ul className="flex gap-8 text-[0.8125rem] font-medium tracking-wide">
             {items.map((i) => (
               <li key={i.id}>
-                <Link
+                <SectionLink
                   href={i.to}
                   aria-current={current === i.id ? "location" : undefined}
                   className="flex min-h-11 items-center border-b border-transparent text-white/85 transition-colors hover:text-gold-light aria-[current]:border-gold aria-[current]:text-gold-light"
                 >
                   {i.label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
           </ul>
@@ -82,9 +83,9 @@ export function Header({ locale, wordmark, t }: { locale: Locale; wordmark: stri
 
         <div className="flex items-center gap-2 sm:gap-4">
           <div className="hidden sm:block">{language}</div>
-          <Link href={href(locale, "/#contact")} className="btn btn-gold hidden min-h-11 px-6 text-sm md:inline-flex">
+          <SectionLink href={href(locale, "/#contact")} className="btn btn-gold hidden min-h-11 px-6 text-sm md:inline-flex">
             {t.consult}
-          </Link>
+          </SectionLink>
           <button type="button" className="-mr-2.5 flex size-11 items-center justify-center xl:hidden" aria-label={t.menu} aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
             <MenuIcon />
           </button>
@@ -107,15 +108,15 @@ export function Header({ locale, wordmark, t }: { locale: Locale; wordmark: stri
           <ul className="my-auto py-6">
             {items.map((i) => (
               <li key={i.id}>
-                <Link href={i.to} onClick={close} className="block py-3 font-display text-3xl transition-colors hover:text-gold-light">
+                <SectionLink href={i.to} onClick={close} className="block py-3 font-display text-3xl transition-colors hover:text-gold-light">
                   {i.label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
           </ul>
-          <Link href={href(locale, "/#contact")} onClick={close} className="btn btn-gold w-full flex-none">
+          <SectionLink href={href(locale, "/#contact")} onClick={close} className="btn btn-gold w-full flex-none">
             {t.consult}
-          </Link>
+          </SectionLink>
         </div>
       </dialog>
     </header>

@@ -51,7 +51,7 @@ async function run(browser) {
   const problems = [];
   for (const p of [page]) {
     p.on("pageerror", (e) => problems.push(e.message));
-    p.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && problems.push(m.text()));
+    p.on("console", (m) => m.type() === "error" && problems.push(m.text()));
   }
   const get = (p, init) => fetch(BASE + p, { redirect: "manual", ...init });
 
@@ -88,7 +88,8 @@ async function run(browser) {
 
   // --- Navigation
   await page.goto(BASE);
-  for (const id of ["about", "services", "benefits", "gallery", "contact"]) {
+  await page.getByRole("link", { name: "TRANSPORTATION INQUIRY", exact: false }).click(); // leaves ?service= in the address
+  for (const id of ["about", "services", "benefits", "gallery", "contact", "home"]) {
     await page.locator(`header nav a[href="/#${id}"]`).click();
     await page.waitForFunction((i) => Math.abs(document.getElementById(i).getBoundingClientRect().top) < 140, id);
   }
@@ -164,6 +165,7 @@ async function run(browser) {
   // --- Mobile
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const m = await phone.newPage();
+  m.setDefaultTimeout(10_000);
   m.on("pageerror", (e) => problems.push(e.message));
   await m.goto(BASE);
   const bar = m.locator('nav[aria-label="Quick contact"] a');
@@ -205,7 +207,7 @@ async function run(browser) {
 
   await page.locator("aside").getByRole("link", { name: "고객 문의" }).click();
   await page.getByRole("link", { name: /테스트/ }).first().click();
-  await page.getByText("가족 4명이 방문합니다.").waitFor();
+  await page.locator("main p", { hasText: "가족 4명이 방문합니다." }).waitFor();
   await page.selectOption('select[name="status"]', "in_progress");
   await page.fill('textarea[name="memo"]', "내일 오전 연락");
   await page.getByRole("button", { name: "저장" }).click();
